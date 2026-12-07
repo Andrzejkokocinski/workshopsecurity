@@ -41,11 +41,25 @@
       "defaultValue": "az104-06-nsg1",
       "type": "String"
     },
-    "vmSize": {
+    "vm0Size": {
       "type": "String",
       "defaultValue": "Standard_B2als_v2",
       "metadata": {
-        "description": "Dowolny rozmiar VM dostępny w wybranym regionie (np. Standard_B2als_v2, Standard_B2s_v2, Standard_D2s_v5). Musi obsługiwać obrazy Gen2."
+        "description": "Rozmiar (SKU) maszyny az104-06-vm0. Dowolny rozmiar dostępny w regionie, obsługujący obrazy Gen2."
+      }
+    },
+    "vm1Size": {
+      "type": "String",
+      "defaultValue": "Standard_B2als_v2",
+      "metadata": {
+        "description": "Rozmiar (SKU) maszyny az104-06-vm1. Dowolny rozmiar dostępny w regionie, obsługujący obrazy Gen2."
+      }
+    },
+    "vm2Size": {
+      "type": "String",
+      "defaultValue": "Standard_B2als_v2",
+      "metadata": {
+        "description": "Rozmiar (SKU) maszyny az104-06-vm2. Dowolny rozmiar dostępny w regionie, obsługujący obrazy Gen2."
       }
     },
     "adminUsername": {
@@ -164,7 +178,7 @@
       ],
       "properties": {
         "hardwareProfile": {
-          "vmSize": "[parameters('vmSize')]"
+          "vmSize": "[parameters('vm0Size')]"
         },
         "storageProfile": {
           "imageReference": {
@@ -221,7 +235,7 @@
       ],
       "properties": {
         "hardwareProfile": {
-          "vmSize": "[parameters('vmSize')]"
+          "vmSize": "[parameters('vm1Size')]"
         },
         "storageProfile": {
           "imageReference": {
@@ -278,7 +292,7 @@
       ],
       "properties": {
         "hardwareProfile": {
-          "vmSize": "[parameters('vmSize')]"
+          "vmSize": "[parameters('vm2Size')]"
         },
         "storageProfile": {
           "imageReference": {
